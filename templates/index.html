@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+    <style>
+        /* Page background and font */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #d4fc79, #96e6a1);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* Page heading */
+        h1 {
+            margin-top: 30px;
+            color: #2c3e50;
+        }
+
+        /* Form container */
+        form {
+            background: #ffffff;
+            width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        /* Labels */
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+            color: #34495e;
+        }
+
+        /* Dropdowns */
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s ease;
+        }
+
+        select:focus {
+            border: 1px solid #27ae60;
+            outline: none;
+        }
+
+        /* Button */
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #27ae60;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        /* Prediction text */
+        h2 {
+            margin-top: 25px;
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crop Recommendation System</h1>
+    <form method="POST">
+        <label>Soil Type:</label>
+        <select name="soil">
+            <option value="clay">Clay</option>
+            <option value="sandy">Sandy</option>
+            <option value="loamy">Loamy</option>
+            <option value="red">Red</option>
+            <option value="black">Black</option>
+            <option value="laterite">Laterite</option>
+            <option value="alluvial">Alluvial</option>
+        </select>
+
+        <label>Weather:</label>
+        <select name="weather">
+            <option value="hot">Hot</option>
+            <option value="warm">Warm</option>
+            <option value="cool">Cool</option>
+        </select>
+
+        <label>Moisture:</label>
+        <select name="moisture">
+            <option value="dry">Dry</option>
+            <option value="normal">Normal</option>
+            <option value="wet">Wet</option>
+        </select>
+
+        <label>Soil Acidity:</label>
+        <select name="acidity">
+            <option value="acidic">Acidic</option>
+            <option value="neutral">Neutral</option>
+            <option value="alkaline">Alkaline</option>
+        </select>
+
+        <label>Rainfall:</label>
+        <select name="rainfall">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+
+        <button type="submit">Predict Crop</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Recommended Crop: {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
+
+
